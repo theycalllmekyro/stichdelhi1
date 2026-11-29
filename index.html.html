@@ -194,10 +194,6 @@
       <button type="button" class="close" id="close" aria-label="Close">&times;</button>
     </div>
     <p class="sheet-sub" id="modal-sub"></p>
-    <a class="opt" id="opt-standard" href="#" target="_blank" rel="noopener noreferrer">
-      <strong>+91 81268 62447</strong>
-      <span>Chat on WhatsApp</span>
-    </a>
     <a class="opt opt-fast" id="opt-fast" href="#" target="_blank" rel="noopener noreferrer">
       <strong>+91 85889 61589</strong>
       <span>Fast reply. Active 24/7.</span>
@@ -223,7 +219,7 @@ var IMAGES = [
 
   // ---- Edit these ----
   var PRICE = 1699;
-  var NUMBERS = { standard: "918126862447", fast: "918588961589" };
+  var NUMBER = "918588961589";
   // Photos are built into this file (see IMAGES at the bottom), so no extra files to upload.
   // To rename a jacket, change its name here.
   var PRODUCTS = [
@@ -248,7 +244,6 @@ var IMAGES = [
   var modal = document.getElementById("modal");
   var modalTitle = document.getElementById("modal-title");
   var modalSub = document.getElementById("modal-sub");
-  var optStandard = document.getElementById("opt-standard");
   var optFast = document.getElementById("opt-fast");
   var closeBtn = document.getElementById("close");
   var lastFocus = null;
@@ -306,9 +301,8 @@ var IMAGES = [
   function openModal(product, trigger) {
     lastFocus = trigger || null;
     modalTitle.textContent = product.name;
-    modalSub.textContent = "\u20B9" + PRICE + ". Pick a number to continue on WhatsApp.";
-    optStandard.href = waLink(NUMBERS.standard, product.name);
-    optFast.href = waLink(NUMBERS.fast, product.name);
+    modalSub.textContent = "\u20B9" + PRICE + ". Tap below to continue on WhatsApp.";
+    optFast.href = waLink(NUMBER, product.name);
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     closeBtn.focus();
@@ -324,14 +318,13 @@ var IMAGES = [
 
   closeBtn.addEventListener("click", closeModal);
   modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-  optStandard.addEventListener("click", function () { setTimeout(closeModal, 0); });
   optFast.addEventListener("click", function () { setTimeout(closeModal, 0); });
 
   document.addEventListener("keydown", function (e) {
     if (modal.hidden) return;
     if (e.key === "Escape") { closeModal(); return; }
     if (e.key === "Tab") {
-      var items = [closeBtn, optStandard, optFast];
+      var items = [closeBtn, optFast];
       var first = items[0];
       var last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
