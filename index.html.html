@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kyravex: Zip Jackets</title>
+<title>Zip Jackets</title>
 <meta name="description" content="Simple zip jackets in black, brown, tan, grey and beige. Order on WhatsApp.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
@@ -146,7 +146,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Kyravex</a>
+    <a class="brand" href="#top">Jackets</a>
     <nav><a href="#jackets">Jackets</a></nav>
   </div>
 </header>
@@ -174,7 +174,7 @@
       <div class="grid" id="grid"></div>
       <noscript>
         <p>Please turn on JavaScript to see the jackets, or order directly on
-          <a href="https://wa.me/918588961589?text=Hey%20Kyravex%21%20I%20want%20to%20order%20a%20jacket.">WhatsApp</a>.</p>
+          <a href="https://wa.me/918588961589?text=Hey%20Aamir%21%20I%20want%20to%20order%20a%20jacket.">WhatsApp</a>.</p>
       </noscript>
     </div>
   </section>
@@ -182,7 +182,6 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Kyravex</p>
     <p>Tap Order now on any jacket to chat with us on WhatsApp.</p>
   </div>
 </footer>
@@ -254,7 +253,7 @@ var IMAGES = [
   function waLink(number, product) {
     var name = product.name;
     var price = product.price || PRICE;
-    var msg = "Hey Kyravex! \uD83D\uDD25 The " + name + " (\u20B9" + price + ") is calling my name. I want it. Please confirm size and delivery.";
+    var msg = "Hey Aamir! \uD83D\uDD25 The " + name + " (\u20B9" + price + ") is calling my name. I want it. Please confirm size and delivery.";
     return "https://wa.me/" + number + "?text=" + encodeURIComponent(msg);
   }
 
@@ -306,7 +305,7 @@ var IMAGES = [
   function openModal(product, trigger) {
     lastFocus = trigger || null;
     modalTitle.textContent = product.name;
-    modalSub.textContent = "Nice pick. Your Kyravex jacket is one tap away from being yours. \u20B9" + (product.price || PRICE) + ".";
+    modalSub.textContent = "Nice pick. Your jacket is one tap away from being yours. \u20B9" + (product.price || PRICE) + ".";
     optFast.href = waLink(NUMBER, product);
     modal.hidden = false;
     document.body.style.overflow = "hidden";
