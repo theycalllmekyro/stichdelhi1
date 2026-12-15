@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Sale: Jackets, T-shirts and Pants</title>
-<meta name="description" content="Christmas Sale. Jackets Rs 1699, T-shirts Rs 299, Pants Rs 599. Order on WhatsApp.">
+<meta name="description" content="Christmas Sale. Jackets from Rs 1699, T-shirts Rs 299, Pants Rs 599. Order on WhatsApp.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#c4122f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='26' font-size='26' text-anchor='middle'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
@@ -236,7 +236,7 @@
 
 <canvas id="snow" aria-hidden="true"></canvas>
 
-<div class="bar">&#127876; Christmas Sale is on: Jackets &#8377;1699 &middot; T-shirts &#8377;299 &middot; Pants &#8377;599 &#127881;</div>
+<div class="bar">&#127876; Christmas Sale is on: Jackets from &#8377;1699 &middot; T-shirts &#8377;299 &middot; Pants &#8377;599 &#127881;</div>
 <div class="lights" aria-hidden="true"></div>
 
 <header class="top">
@@ -328,7 +328,7 @@
   <section class="shop" id="jackets">
     <div class="wrap">
       <h2>Jackets</h2>
-      <p class="tag">Christmas price &#8377;1699, was &#8377;1999</p>
+      <p class="tag">Beige and Grey at Christmas price &#8377;1699, was &#8377;1999</p>
       <div class="cane" aria-hidden="true"></div>
       <div class="grid" id="grid-jackets"></div>
     </div>
@@ -410,14 +410,14 @@ var IMAGES = [
 
   // ---- Edit these ----
   var NUMBER = "918588961589";
-  // price = Christmas Sale price, was = the old price that gets cut.
+  // price = selling price. Add was: 2499 to show a cut old price and an "% off" badge.
   var PRODUCTS = [
-    { cat: "jackets", name: "Black Jacket", img: IMAGES[0], price: 1699, was: 1999 },
+    { cat: "jackets", name: "Black Jacket", img: IMAGES[0], price: 2000 },
     { cat: "jackets", name: "Beige Jacket", img: IMAGES[1], price: 1699, was: 1999 },
     { cat: "jackets", name: "Grey Jacket", img: IMAGES[2], price: 1699, was: 1999 },
-    { cat: "jackets", name: "Tan Jacket", img: IMAGES[3], price: 1699, was: 1999 },
-    { cat: "jackets", name: "Brown Jacket", img: IMAGES[4], price: 1699, was: 1999 },
-    { cat: "jackets", name: "Black Leather-Look Jacket", img: IMAGES[5], price: 1699, was: 1999 },
+    { cat: "jackets", name: "Tan Jacket", img: IMAGES[3], price: 2000 },
+    { cat: "jackets", name: "Brown Jacket", img: IMAGES[4], price: 2000 },
+    { cat: "jackets", name: "Black Leather-Look Jacket", img: IMAGES[5], price: 2000 },
     { cat: "tshirts", name: "White T-shirt", img: IMAGES[6], price: 299, was: 599 },
     { cat: "tshirts", name: "Black T-shirt", img: IMAGES[7], price: 299, was: 599 },
     { cat: "pants", name: "Black Pants", img: IMAGES[8], price: 599, was: 999 },
@@ -451,7 +451,7 @@ var IMAGES = [
   var lastFocus = null;
 
   function waLink(number, p) {
-    var msg = "Hey Aamir! \uD83C\uDF84 The " + p.name + " (" + RUPEE + p.price + ", Christmas Sale) is calling my name. I want it. Please confirm size and delivery.";
+    var msg = "Hey Aamir! \uD83C\uDF84 The " + p.name + " (" + RUPEE + p.price + ") is calling my name. I want it. Please confirm size and delivery.";
     return "https://wa.me/" + number + "?text=" + encodeURIComponent(msg);
   }
 
@@ -472,18 +472,21 @@ var IMAGES = [
   }
 
   function makeCard(p) {
-    var save = p.was - p.price;
-    var pct = Math.round(save / p.was * 100);
+    var onSale = p.was && p.was > p.price;
+    var save = onSale ? p.was - p.price : 0;
+    var pct = onSale ? Math.round(save / p.was * 100) : 0;
 
     var card = document.createElement("article");
     card.className = "card";
 
     var imgBox = makeImage(p);
     imgBox.insertAdjacentHTML("beforeend", HAT_SVG);
-    var off = document.createElement("span");
-    off.className = "off";
-    off.textContent = pct + "% off";
-    imgBox.appendChild(off);
+    if (onSale) {
+      var off = document.createElement("span");
+      off.className = "off";
+      off.textContent = pct + "% off";
+      imgBox.appendChild(off);
+    }
 
     var body = document.createElement("div");
     body.className = "card-body";
@@ -496,15 +499,13 @@ var IMAGES = [
     var now = document.createElement("span");
     now.className = "now";
     now.textContent = RUPEE + p.price;
-    var was = document.createElement("del");
-    was.className = "was";
-    was.textContent = RUPEE + p.was;
     prices.appendChild(now);
-    prices.appendChild(was);
-
-    var sv = document.createElement("p");
-    sv.className = "save";
-    sv.textContent = "You save " + RUPEE + save;
+    if (onSale) {
+      var was = document.createElement("del");
+      was.className = "was";
+      was.textContent = RUPEE + p.was;
+      prices.appendChild(was);
+    }
 
     var btn = document.createElement("button");
     btn.type = "button";
@@ -515,7 +516,12 @@ var IMAGES = [
 
     body.appendChild(h3);
     body.appendChild(prices);
-    body.appendChild(sv);
+    if (onSale) {
+      var sv = document.createElement("p");
+      sv.className = "save";
+      sv.textContent = "You save " + RUPEE + save;
+      body.appendChild(sv);
+    }
     body.appendChild(btn);
     card.appendChild(imgBox);
     card.appendChild(body);
@@ -525,7 +531,7 @@ var IMAGES = [
   function openModal(p, trigger) {
     lastFocus = trigger || null;
     modalTitle.textContent = p.name;
-    modalSub.textContent = "Nice pick. Christmas Sale price " + RUPEE + p.price + " (was " + RUPEE + p.was + "). One tap to order on WhatsApp.";
+    modalSub.textContent = "Nice pick. Price " + RUPEE + p.price + (p.was && p.was > p.price ? " (was " + RUPEE + p.was + ")" : "") + ". One tap to order on WhatsApp.";
     optFast.href = waLink(NUMBER, p);
     modal.hidden = false;
     document.body.style.overflow = "hidden";
